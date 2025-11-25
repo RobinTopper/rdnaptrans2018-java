@@ -1,13 +1,4 @@
 package io.github.rdnaptrans2018.transformation.grid;
 
-import lombok.Data;
-
-@Data
-public class RDCORR2018 {
-
-  private final double lat;
-  private final double lon;
-  private final double lat_corr;
-  private final double lon_corr;
-
+public record RDCORR2018(double lat, double lon, double lat_corr, double lon_corr) {
 }

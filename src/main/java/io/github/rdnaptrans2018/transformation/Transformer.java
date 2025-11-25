@@ -182,21 +182,21 @@ public class Transformer {
 
 
         nw_phi = RDCORR2018_GRID.get(i_nw)
-            .getLat_corr();
+            .lat_corr();
         ne_phi = RDCORR2018_GRID.get(i_ne)
-            .getLat_corr();
+            .lat_corr();
         sw_phi = RDCORR2018_GRID.get(i_sw)
-            .getLat_corr();
+            .lat_corr();
         se_phi = RDCORR2018_GRID.get(i_se)
-            .getLat_corr();
+            .lat_corr();
         nw_lambda = RDCORR2018_GRID.get(i_nw)
-            .getLon_corr();
+            .lon_corr();
         ne_lambda = RDCORR2018_GRID.get(i_ne)
-            .getLon_corr();
+            .lon_corr();
         sw_lambda = RDCORR2018_GRID.get(i_sw)
-            .getLon_corr();
+            .lon_corr();
         se_lambda = RDCORR2018_GRID.get(i_se)
-            .getLon_corr();
+            .lon_corr();
 
       } else {
         insideBoundsCorrectionGrid = false;
@@ -304,13 +304,13 @@ public class Transformer {
       var i_se = (int) round(floor(phinorm) * NLAMBDA + ceil(lambdanorm));
 
       var nw_height = NLGEO2018_GRID.get(i_nw)
-          .getNap_height();
+          .nap_height();
       var ne_height = NLGEO2018_GRID.get(i_ne)
-          .getNap_height();
+          .nap_height();
       var sw_height = NLGEO2018_GRID.get(i_sw)
-          .getNap_height();
+          .nap_height();
       var se_height = NLGEO2018_GRID.get(i_se)
-          .getNap_height();
+          .nap_height();
 
       var etrs89_quasi_height = (phinorm - floor(phinorm))
           * ((nw_height * (floor(lambdanorm) + 1. - lambdanorm)) + ne_height * (lambdanorm - floor(lambdanorm)))
@@ -420,21 +420,21 @@ public class Transformer {
 
 
       nw_phi = RDCORR2018_GRID.get(i_nw)
-          .getLat_corr();
+          .lat_corr();
       ne_phi = RDCORR2018_GRID.get(i_ne)
-          .getLat_corr();
+          .lat_corr();
       sw_phi = RDCORR2018_GRID.get(i_sw)
-          .getLat_corr();
+          .lat_corr();
       se_phi = RDCORR2018_GRID.get(i_se)
-          .getLat_corr();
+          .lat_corr();
       nw_lambda = RDCORR2018_GRID.get(i_nw)
-          .getLon_corr();
+          .lon_corr();
       ne_lambda = RDCORR2018_GRID.get(i_ne)
-          .getLon_corr();
+          .lon_corr();
       sw_lambda = RDCORR2018_GRID.get(i_sw)
-          .getLon_corr();
+          .lon_corr();
       se_lambda = RDCORR2018_GRID.get(i_se)
-          .getLon_corr();
+          .lon_corr();
 
     } else {
       inside_bounds_correction_grid = false;
@@ -540,13 +540,13 @@ public class Transformer {
       var i_se = (int) round(floor(phinorm) * NLAMBDA + ceil(lambdanorm));
 
       var nw_height = NLGEO2018_GRID.get(i_nw)
-          .getNap_height();
+          .nap_height();
       var ne_height = NLGEO2018_GRID.get(i_ne)
-          .getNap_height();
+          .nap_height();
       var sw_height = NLGEO2018_GRID.get(i_sw)
-          .getNap_height();
+          .nap_height();
       var se_height = NLGEO2018_GRID.get(i_se)
-          .getNap_height();
+          .nap_height();
 
       var etrs89_quasi_height = (phinorm - floor(phinorm))
           * ((nw_height * (floor(lambdanorm) + 1. - lambdanorm)) + ne_height * (lambdanorm - floor(lambdanorm)))

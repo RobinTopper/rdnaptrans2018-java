@@ -1,17 +1,19 @@
 package io.github.rdnaptrans2018;
 
 import io.github.rdnaptrans2018.transformation.Transformer;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
-@Slf4j
 @Component
 @ConditionalOnProperty(name = "spring.profiles.active", havingValue = "local")
 public class Runner implements ApplicationRunner {
+
+  private static final Logger log = LoggerFactory.getLogger(Runner.class);
 
   @Autowired
   private Transformer transformer;

@@ -5,7 +5,8 @@ import io.github.rdnaptrans2018.api.transform.exception.InvalidJsonException;
 import io.github.rdnaptrans2018.api.transform.exception.UnsupportedAcceptException;
 import io.github.rdnaptrans2018.api.transform.exception.UnsupportedCrsException;
 import io.github.rdnaptrans2018.api.transform.exception.UnsupportedTransformationException;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -15,9 +16,10 @@ import org.zalando.problem.Status;
 import org.zalando.problem.spring.webflux.advice.ProblemHandling;
 import reactor.core.publisher.Mono;
 
-@Slf4j
 @ControllerAdvice
 public class ProblemHandler implements ProblemHandling {
+
+  private static final Logger log = LoggerFactory.getLogger(ProblemHandler.class);
 
   private static final String INTERNAL_SERVER_ERROR_MESSAGE = "Internal server error encountered";
 
