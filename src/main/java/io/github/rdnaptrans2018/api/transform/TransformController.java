@@ -13,7 +13,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
-import lombok.RequiredArgsConstructor;
 import org.locationtech.jts.geom.CoordinateSequence;
 import org.locationtech.jts.geom.CoordinateSequenceFilter;
 import org.locationtech.jts.geom.PrecisionModel;
@@ -32,7 +31,6 @@ import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Mono;
 
 @RestController
-@RequiredArgsConstructor
 public class TransformController {
 
   private static final MediaType SUPPORTED_ACCEPT_MEDIATYPE = MediaType.APPLICATION_JSON;
@@ -58,8 +56,12 @@ public class TransformController {
       .collect(Collectors.joining(", "));
 
   private final ObjectMapper objectMapper;
-
   private final Transformer transformer;
+
+  public TransformController(ObjectMapper objectMapper, Transformer transformer) {
+    this.objectMapper = objectMapper;
+    this.transformer = transformer;
+  }
 
   @PostMapping(value = "/transform", consumes = MediaType.APPLICATION_JSON_VALUE)
   public Mono<ResponseEntity<TransformationResult>> transform(
@@ -115,8 +117,8 @@ public class TransformController {
 
   private void validateHeaders(String accept, String contentCrs, String acceptCrs) {
     var requestedMediaTypes = MediaType.parseMediaTypes(accept);
-    MediaType.sortByQualityValue(requestedMediaTypes);
-
+    
+    // Verify that at least one requested media type is compatible
     requestedMediaTypes.stream()
         .filter(mt -> mt.isCompatibleWith(SUPPORTED_ACCEPT_MEDIATYPE))
         .findFirst()
